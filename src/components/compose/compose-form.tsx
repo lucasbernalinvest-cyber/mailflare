@@ -32,6 +32,7 @@ import { sniffMimeType } from "./file-type-utils";
 import { planAttachmentDelivery } from "@/lib/email/attachment-limits";
 import { prepareUpload } from "@/lib/uploads/client";
 import { RecipientInput } from "./recipient-input";
+import { HtmlComposer } from "./html-composer";
 import { RichTextEditor } from "./rich-text-editor";
 import { ScheduleSendMenu } from "./schedule-send-menu";
 import { isPastSchedule } from "./schedule-send-utils";
@@ -997,6 +998,14 @@ export function ComposeForm({
 							<option key={`${mailbox.id}|${address}`} value={`${mailbox.id}|${address}`}>{address}</option>
 						))}
 					</Select>
+					<HtmlComposer
+						body={html}
+						subject={subject}
+						from={selectedFrom || ""}
+						mailboxId={selectedMailbox?.id}
+						disabled={loading || loadingDraft || !fromAddr}
+						onApply={(body, title) => { setHtml(body); setSubject(title); }}
+					/>
 				</div>
 				<RecipientInput
 					id={`${mode}-to`}
